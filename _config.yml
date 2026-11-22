@@ -84,7 +84,12 @@ jekyll-archives:
 # Excluded items can be processed by explicitly listing the directories or
 # their entries' file path in the `include:` list.
 #
-# exclude:
+exclude:
+  - README.md
+  - gemfiles/
+  - lambda/
+
+# Default excludes, for reference:
 #   - .sass-cache/
 #   - .jekyll-cache/
 #   - gemfiles/
