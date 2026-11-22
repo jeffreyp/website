@@ -6,7 +6,7 @@ image: /assets/images/github-2025.png
 In 2025, I purchased a Claude Pro subscription. Guess when?
 
 <div class="photo-full-width" markdown="1">
-![image github](/assets/images/github-2025.png)
+![GitHub contribution graph showing 805 contributions in the last year, nearly empty through May and dense from August onward](/assets/images/github-2025.png)
 </div>
 
 With tons of help from my new friend Claude Code, I started (because you never really complete) some fun projects in 2025:

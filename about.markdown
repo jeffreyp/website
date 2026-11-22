@@ -3,7 +3,7 @@ layout: page
 title: About Me
 permalink: /about/
 ---
-<img src="/assets/images/me.jpg" alt="me" width="300" height="299">
+<img src="/assets/images/me.jpg" alt="Jeffrey Pratt, in glasses and a plaid shirt, in front of bookshelves" width="300" height="299">
 
 I live in West Seattle with my wife, two children, and two cats. I am
   a lifelong Seattleite, and [some of my ancestors were in Seattle in
