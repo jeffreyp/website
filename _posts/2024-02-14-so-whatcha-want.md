@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "So Whatcha Want?"
-excerpt_separator: <!-- more -->
 ---
 
 I've shared this advice with a couple of people in the last few days

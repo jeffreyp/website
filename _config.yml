@@ -64,6 +64,7 @@ sass:
   style: compressed
   sourcemap: development
 show_excerpts: true
+excerpt_separator: <!-- more -->
 pagination:
   enabled: true
   per_page: 5

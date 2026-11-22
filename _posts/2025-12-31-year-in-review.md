@@ -2,7 +2,6 @@
 layout: post
 title: "2025 Year In Review"
 image: /assets/images/github-2025.png
-excerpt_separator: <!-- more -->
 ---
 In 2025, I purchased a Claude Pro subscription. Guess when?
 
