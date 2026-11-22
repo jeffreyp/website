@@ -75,6 +75,8 @@ plugins:
   - jekyll-paginate-v2
   - jekyll-remote-theme
   - jekyll-archives
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 remote_theme: jeffreyp/lord-stanley
 
