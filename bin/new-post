@@ -1,0 +1,74 @@
+#!/usr/bin/env ruby
+# Create a new blog post in _posts/<year>/.
+#
+# Usage:
+#   bin/new-post "Post Title"
+#   bin/new-post --date 2027-01-15 "Post Title"
+#   bin/new-post --image ~/Downloads/chart.png "Post Title"
+#
+# --image copies the file into assets/images/<year>/ and sets it as the
+# post's social preview image. If the file doesn't exist yet, the folder
+# and front matter are still set up and you can drop the file in later.
+
+require "date"
+require "fileutils"
+require "optparse"
+require "json"
+require "yaml"
+
+ROOT = File.expand_path("..", __dir__)
+
+# Use the site's timezone so "today" matches what Jekyll will think.
+config = YAML.safe_load(File.read(File.join(ROOT, "_config.yml")))
+ENV["TZ"] = config["timezone"] if config["timezone"]
+
+options = { date: Date.today, image: nil }
+parser = OptionParser.new do |o|
+  o.banner = "Usage: bin/new-post [--date YYYY-MM-DD] [--image FILE] \"Post Title\""
+  o.on("--date DATE", "Post date (default: today)") do |d|
+    options[:date] = Date.strptime(d, "%Y-%m-%d")
+  rescue Date::Error
+    abort "Invalid date #{d.inspect}; use YYYY-MM-DD."
+  end
+  o.on("--image FILE", "Image to use for this post's social preview") { |f| options[:image] = f }
+  o.on("-h", "--help") { puts o; exit }
+end
+parser.parse!
+
+title = ARGV.join(" ").strip
+abort parser.banner if title.empty?
+
+slug = title.unicode_normalize(:nfkd).gsub(/\p{Mn}/, "").downcase.delete("'’").gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "")
+abort "Couldn't make a filename from #{title.inspect}." if slug.empty?
+
+date = options[:date]
+year = date.strftime("%Y")
+post_dir = File.join(ROOT, "_posts", year)
+post_path = File.join(post_dir, "#{date.strftime('%Y-%m-%d')}-#{slug}.md")
+abort "#{post_path.delete_prefix("#{ROOT}/")} already exists." if File.exist?(post_path)
+
+front_matter = { "layout" => "post", "title" => title }
+
+if options[:image]
+  src = File.expand_path(options[:image])
+  image_dir = File.join(ROOT, "assets", "images", year)
+  dest = File.join(image_dir, File.basename(src))
+  image_url = "/assets/images/#{year}/#{File.basename(src)}"
+
+  FileUtils.mkdir_p(image_dir)
+  if File.exist?(src) && File.expand_path(src) != dest
+    abort "#{dest.delete_prefix("#{ROOT}/")} already exists." if File.exist?(dest)
+    FileUtils.cp(src, dest)
+    puts "Copied image to #{dest.delete_prefix("#{ROOT}/")}"
+  elsif !File.exist?(dest)
+    puts "No file at #{options[:image]}; put the image at #{dest.delete_prefix("#{ROOT}/")}"
+  end
+  front_matter["image"] = image_url
+end
+
+FileUtils.mkdir_p(post_dir)
+lines = front_matter.map { |k, v| "#{k}: #{k == 'title' ? v.to_json : v}" }
+File.write(post_path, "---\n#{lines.join("\n")}\n---\n\n")
+
+puts "Created #{post_path.delete_prefix("#{ROOT}/")}"
+puts "Embed the image with: ![describe the image](#{front_matter['image']})" if front_matter["image"]
