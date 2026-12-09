@@ -1,7 +1,19 @@
 ---
-layout: home
+layout: page
 title: All Posts
 permalink: /posts/
-pagination:
-  enabled: true
 ---
+
+{%- assign date_format = site.lord-stanley.date_format | default: "%b %d, %Y" -%}
+{%- assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+{%- for year in posts_by_year -%}
+<h2 class="post-list-heading">{{ year.name }}</h2>
+<ul class="taxonomy-list">
+  {%- for post in year.items -%}
+  <li>
+    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    <span class="taxonomy-count">{{ post.date | date: date_format }}</span>
+  </li>
+  {%- endfor -%}
+</ul>
+{%- endfor -%}
