@@ -48,8 +48,8 @@ lord-stanley:
 google_analytics: G-JRC3QSTQ1Q
 
 header_pages:
-  - about.md
   - posts.html
+  - about.md
 
 # Default social preview image (og:image) for every page; posts can set
 # their own `image:` in front matter.
