@@ -7,12 +7,12 @@ permalink: /posts/
 {%- assign date_format = site.lord-stanley.date_format | default: "%b %d, %Y" -%}
 {%- assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
 {%- for year in posts_by_year -%}
-<h2 class="post-list-heading">{{ year.name }}</h2>
-<ul class="taxonomy-list">
+<h2 class="post-index-year">{{ year.name }}</h2>
+<ul class="post-index-list">
   {%- for post in year.items -%}
   <li>
     <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-    <span class="taxonomy-count">{{ post.date | date: date_format }}</span>
+    <span class="post-meta">{{ post.date | date: date_format }}</span>
   </li>
   {%- endfor -%}
 </ul>
