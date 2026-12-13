@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Fun With Family History"
+tags: ["genealogy", "family-history"]
 ---
 My great-great grandfather was born in 1850 and moved to Seattle from Kansas in the mid-1880's. I'm not sure why he moved to Seattle, but I do know that my great-great grandmother died in 1885 at age 32 and is buried in Kansas. I also know that the 1889 Washington State Census lists him living in Seattle's Second Ward with a "housewife" named Mattie, age 21. 
 
