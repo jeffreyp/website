@@ -1,0 +1,42 @@
+---
+# Front matter so Jekyll compiles this file. It replaces the theme's
+# assets/styles.scss, so it must load the theme first.
+---
+
+@use "lord-stanley/initialize";
+
+// Figure floated right with text wrapping on its left; wider than the
+// theme's default 300px float. On narrow screens it stacks full width.
+.post-content .post-figure.photo-medium,
+.page-content .post-figure.photo-medium {
+  float: right;
+  clear: right;
+  max-width: 45%;
+  margin: 0.25rem 0 1rem 1.5rem;
+}
+
+@media screen and (max-width: 600px) {
+  .post-content .post-figure.photo-medium,
+  .page-content .post-figure.photo-medium {
+    float: none;
+    max-width: 100%;
+    margin: 1rem auto;
+  }
+}
+
+// The theme makes paragraphs 5+ clear right-floated images. In posts using
+// photo-medium, let all paragraphs wrap beside the figure instead.
+.post-content:has(.photo-medium) p,
+.page-content:has(.photo-medium) p {
+  clear: none;
+}
+
+// Centered on its own line, between paragraphs, for images the text leads
+// into ("…this photo:"). Smaller than photo-full-width.
+.post-content .post-figure.photo-inline,
+.page-content .post-figure.photo-inline {
+  float: none;
+  clear: both;
+  max-width: 640px;
+  margin: 1.5rem auto;
+}
