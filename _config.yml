@@ -83,7 +83,7 @@ plugins:
 remote_theme: jeffreyp/lord-stanley
 
 jekyll-archives:
-  enabled: [year, month, day]
+  enabled: [year, month, day, tags]
   layouts:
     year: archive
     month: archive
