@@ -88,10 +88,12 @@ jekyll-archives:
     year: archive
     month: archive
     day: archive
+    tag: archive
   permalinks:
     year: "/:year/"
     month: "/:year/:month/"
     day: "/:year/:month/:day/"
+    tag: "/tag/:name/"
 
 # Exclude from processing.
 # The following items will not be processed, by default.
