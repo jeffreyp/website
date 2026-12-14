@@ -5,6 +5,8 @@ tags: ["genealogy", "family-history"]
 ---
 **Update:** after I published this, I went back to [Ancestry.com](https://ancestry.com), took a second look at my great-grandfather's Ellis Island records, and realized that I'd been tracking the wrong entry paperwork all these years. He did, in fact, arrive on the S.S. Umbria on April 16, 1906. He had $10 in his pocket and was bound for Aberdeen WA.
 
+---
+
 As far as I can tell, my great-grandfather Gabriel Heikkinen lived in the United States for over 40 years without ever becoming a citizen.
 
 {% include figure.html src="/assets/images/2026/first-papers.jpg" caption="Declaration of Intention, U.S. District Court of Oregon, January 21, 1913" class="photo-medium" %}
